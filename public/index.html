@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sabadell en Joc</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Sabadell en Joc</h1>
+    <span id="temps" aria-live="polite"></span>
+    <button id="b-sortir" hidden>Sortir</button>
+  </header>
+
+  <section id="inici">
+    <p>Compra els carrers i les estacions de Sabadell, construeix cases i hotels i deixa la resta sense un euro.</p>
+    <label for="nom">El teu nom</label>
+    <input id="nom" maxlength="16" autocomplete="nickname">
+    <p class="etiqueta">Tria la teva figura</p>
+    <div id="figures" role="group" aria-label="Figures"></div>
+    <button id="b-crear">Crear partida</button>
+    <form id="form-unir">
+      <label for="codi">o uneix-te amb un codi</label>
+      <div class="fila">
+        <input id="codi" maxlength="4" placeholder="ABCD" autocapitalize="characters" autocomplete="off">
+        <button>Unir-me</button>
+      </div>
+    </form>
+  </section>
+
+  <main id="joc" hidden>
+    <div id="tauler"></div>
+    <section id="panell">
+      <div id="accions">
+        <button id="b-comencar">Començar partida</button>
+        <button id="b-tirar">🎲 Tirar els daus</button>
+        <button id="b-comprar"></button>
+        <button id="b-passar">Passar torn</button>
+        <button id="b-nova">Nova partida</button>
+      </div>
+      <h2>Jugadors</h2>
+      <ul id="jugadors"></ul>
+      <h2>Les meves propietats</h2>
+      <ul id="meves"></ul>
+      <h2>Què ha passat</h2>
+      <ol id="log"></ol>
+    </section>
+  </main>
+
+  <div id="avis" role="alert" hidden></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>

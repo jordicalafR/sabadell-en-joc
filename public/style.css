@@ -1,0 +1,130 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f1efe7;
+  color: #1f2328;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #1d3557;
+  color: #fff;
+}
+h1 { margin: 0; font-size: 1.25rem; flex: 1; }
+h2 { font-size: 1rem; margin: 16px 0 6px; }
+button {
+  font: inherit;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #1d3557;
+  color: #fff;
+  cursor: pointer;
+}
+header button { padding: 6px 10px; background: #e63946; }
+button:disabled { background: #9aa4b1; cursor: not-allowed; }
+button:focus-visible, input:focus-visible { outline: 3px solid #f4a261; outline-offset: 2px; }
+input { font: inherit; padding: 10px; border: 1px solid #9aa4b1; border-radius: 8px; width: 100%; }
+
+/* Inici */
+#inici { max-width: 460px; margin: 24px auto; padding: 0 16px; display: flex; flex-direction: column; gap: 8px; }
+.etiqueta { margin: 8px 0 0; }
+#figures { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 6px; }
+.figura { font-size: 1.6rem; padding: 6px; background: #fff; border: 2px solid #ddd8c8; }
+.figura[aria-pressed="true"] { border-color: #e63946; background: #ffe3e3; }
+#form-unir { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.fila { display: flex; gap: 8px; }
+#codi { text-transform: uppercase; letter-spacing: 4px; font-weight: 700; }
+
+/* Tauler */
+#joc { display: flex; flex-wrap: wrap; gap: 16px; padding: 8px; justify-content: center; }
+#tauler {
+  display: grid;
+  grid-template: repeat(11, 1fr) / repeat(11, 1fr);
+  gap: 1px;
+  width: min(100%, 760px);
+  aspect-ratio: 1;
+  background: #1d3557;
+  padding: 1px;
+  border-radius: 6px;
+}
+#centre {
+  grid-area: 2 / 2 / 11 / 11;
+  background: #cde6d0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+}
+#centre p { margin: 4px 0; }
+.gran { font-size: 2rem; }
+.codi { font-size: 2.4rem; font-weight: 800; letter-spacing: 6px; }
+.figs { font-size: 1.6rem; }
+.petit { font-size: .85rem; color: #333; }
+.carta { background: #fff8d6; border: 1px solid #e0c96b; border-radius: 6px; padding: 6px; font-size: .9rem; max-width: 90%; }
+
+.casella {
+  background: #fffdf6;
+  font-size: clamp(5px, 1.15vw, 9px);
+  line-height: 1.1;
+  padding: 1px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  min-width: 0;
+}
+.casella.sort { background: #fff3c4; }
+.casella.impost { background: #eee; }
+.casella.preso, .casella.anarPreso { background: #f8d7da; }
+.casella.parking { background: #d7ecff; }
+.casella.sortida { background: #d1f0d9; }
+.casella.estacio { background: #e9e9f5; }
+.franja { display: block; height: 22%; margin: -1px -1px 1px; flex-shrink: 0; }
+.nom { font-weight: 600; overflow-wrap: anywhere; }
+.preu { color: #555; }
+.fitxes { margin-top: auto; display: flex; flex-wrap: wrap; font-size: clamp(9px, 2.4vw, 17px); line-height: 1; }
+
+/* Panell */
+#panell { width: min(100%, 420px); }
+#accions { display: flex; flex-wrap: wrap; gap: 8px; }
+#accions button { flex: 1 1 auto; }
+#b-tirar { background: #e63946; }
+#b-comprar { background: #2a9d8f; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+#jugadors li, #meves li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 6px 8px;
+  background: #fff;
+  border-radius: 6px;
+  margin-bottom: 4px;
+}
+#jugadors li.actiu { outline: 2px solid #e63946; }
+#jugadors b { margin-left: auto; }
+.fig { font-size: 1.3rem; }
+#meves button, #meves li > small:last-child { margin-left: auto; }
+#meves button { padding: 6px 10px; font-size: .85rem; }
+.punt { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+small { color: #555; }
+#log li { font-size: .85rem; padding: 3px 0; border-bottom: 1px solid #ddd8c8; }
+
+#avis {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 520px);
+  background: #1f2328;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  z-index: 10;
+}
