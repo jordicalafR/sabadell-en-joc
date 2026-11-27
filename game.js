@@ -38,6 +38,8 @@ class Partida {
     this.haTirat = false;
     this.ultimDau = null;
     this.ultimaCarta = null;
+    this.tirades = 0; // comptador perquè el client sàpiga quan animar els daus
+    this.tirador = null;
     this.fi = null;
     this.guanyador = null;
     this.log = [];
@@ -97,6 +99,8 @@ class Partida {
     this.haTirat = true;
     this.ultimDau = [d1, d2];
     this.ultimaCarta = null;
+    this.tirades++;
+    this.tirador = j.id;
     this.apunta(`🎲 ${j.nom} treu ${d1} + ${d2}`);
     this.moure(j, d1 + d2);
     this.resoldre(j);
@@ -288,6 +292,8 @@ class Partida {
       haTirat: this.haTirat,
       ultimDau: this.ultimDau,
       ultimaCarta: this.ultimaCarta,
+      tirades: this.tirades,
+      tirador: this.tirador,
       restantMs: this.fi ? Math.max(0, this.fi - Date.now()) : null,
       guanyador: this.guanyador,
       log: this.log,
